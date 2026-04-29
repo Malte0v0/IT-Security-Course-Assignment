@@ -1,3 +1,4 @@
+import javax.security.auth.login.LoginException;
 import java.util.List;
 
 public class Menu {
@@ -35,13 +36,15 @@ public class Menu {
                     mainMenu();
                     break;
             }
-        } catch (RuntimeException e) {
+        } catch (RuntimeException | CreateUserException e) {
             System.out.println("Invalid input");
             mainMenu();
+        } catch (LoginException e) {
+            throw new RuntimeException(e);
         }
     }
 
-    public void createUser() {
+    public void createUser() throws CreateUserException {
         refresh();
         System.out.println("--- Create a new user ---");
         System.out.println("Please enter your name:");
@@ -56,7 +59,7 @@ public class Menu {
         mainMenu();
     }
 
-    public void login() {
+    public void login() throws LoginException {
         refresh();
         System.out.println("--- Log in ---");
         System.out.println("Please enter your username:");
@@ -73,7 +76,7 @@ public class Menu {
         IO.readln(":");
     }
 
-    private void printNotes() {
+    private void printNotes() throws GetNoteException {
         List<Note> notes = userManager.getNotes();
         for (Note note : notes) {
             System.out.println(note);
@@ -145,8 +148,20 @@ public class Menu {
                     mainMenu();
                 }
             }
+        } catch (AddNoteException e) {
+            System.out.println("Could not add note");
+        } catch (DeleteNoteException e) {
+            System.out.println("Could not delete note");
+        }  catch (UpdateNoteException e) {
+            System.out.println("Could not update note");
+        }  catch (GetNoteException e) {
+            System.out.println("Could not get note");
         } catch (Exception e) {
-            System.out.println("Invalid input");
+            System.out.println("Unexpected error");
+        } finally {
+            continuePrompt();
+            userManager.logOut();
+            mainMenu();
         }
     }
 
