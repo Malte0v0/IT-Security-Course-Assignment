@@ -38,9 +38,12 @@ public class Menu {
             }
         } catch (RuntimeException | CreateUserException e) {
             System.out.println("Invalid input");
+            continuePrompt();
             mainMenu();
         } catch (LoginException e) {
-            throw new RuntimeException(e);
+            System.out.println("Could not login, please try again");
+            continuePrompt();
+            mainMenu();
         }
     }
 
@@ -160,8 +163,9 @@ public class Menu {
             System.out.println("Unexpected error");
         } finally {
             continuePrompt();
-            userManager.logOut();
-            mainMenu();
+            // userManager.logOut();
+            // mainMenu();
+            userScreen();
         }
     }
 
