@@ -41,7 +41,7 @@ public class Menu {
             continuePrompt();
             mainMenu();
         } catch (LoginException e) {
-            System.out.println("Could not login, please try again");
+            System.out.println("Wrong username or password, please try again");
             continuePrompt();
             mainMenu();
         }
